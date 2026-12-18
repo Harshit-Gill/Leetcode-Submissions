@@ -1,20 +1,15 @@
 class Solution:
-    def rotate(self, nums: List[int], k: int) -> None:
-        temp = []
+    def rotate(self, nums: list[int], k: int) -> None:
         n = len(nums)
-        k %= n
-        
-        for i in range(n-k,n):
-            temp.append(nums[i])
-       
+        k = k % n
 
-        #shifting
-        for i in range(n-1,k-1,-1):
-            nums[i] = nums[i-k]
+        def reverse(left, right):
+            while left < right:
+                nums[left], nums[right] = nums[right], nums[left]
+                left += 1
+                right -= 1
             
+        reverse(0, n-1)
+        reverse(0, k -1)
+        reverse(k, n-1)
         
-        #put back temp
-
-        for i in range(0,k):
-            nums[i] = temp[i]
-            
